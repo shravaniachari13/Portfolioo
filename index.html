@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shravani Achari</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0f0f13;
+  --card-bg: rgba(255,255,255,0.05);
+  --card-border: rgba(255,255,255,0.1);
+  --accent1: #c4a8d4;
+  --text: #f0ece8;
+  --muted: rgba(240,236,232,0.55);
+  --pill-bg: rgba(255,255,255,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BG BLOBS */
+.bg-blobs {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.18;
+  animation: blobDrift 12s ease-in-out infinite alternate;
+}
+.blob1 { width:520px; height:520px; background:#b49dcc; top:-100px; left:-100px; animation-delay:0s; }
+.blob2 { width:400px; height:400px; background:#7aafc4; top:30%; right:-80px; animation-delay:3s; }
+.blob3 { width:350px; height:350px; background:#c4aa7a; bottom:10%; left:20%; animation-delay:6s; }
+@keyframes blobDrift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px,20px) scale(1.08); }
+}
+
+/* LAYOUT */
+.page { position: relative; z-index: 1; }
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px clamp(24px, 8vw, 120px) 80px;
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+/* HERO LAYOUT WITH IMAGE */
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px; /* more breathing space */
+  width: 100%;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 500px;
+}
+
+.hero-image {
+  flex: 1.3;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 500px; /* controls hero height */
+  max-width: 600px;
+
+  object-fit: cover;
+
+  /* 🔥 GAMMA STYLE CURVE */
+  border-top-left-radius: 220px;
+  border-bottom-left-radius: 220px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+
+  /* smooth premium look */
+  box-shadow: 
+    0 30px 80px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(255,255,255,0.05);
+
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 900px) {
+
+  .hero-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ✅ CENTER BUTTONS PERFECTLY */
+  .hero-btns {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Optional: stronger centering feel */
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ✅ IMAGE SAME SIZE BUT NO CURVE */
+  .hero-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-image img {
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+    object-fit: cover;
+
+    /* ❌ REMOVE CURVE */
+    border-radius: 20px;
+
+    margin-top: 30px;
+  }
+}
+.hero-eyebrow {
+  font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 22px;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.hero-name {
+  font-size: clamp(3rem, 8vw, 6rem); font-weight: 700;
+  line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 22px;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--muted);
+  font-weight: 300; max-width: 540px; line-height: 1.65; margin-bottom: 40px;
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp 0.7s ease 0.5s both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(22px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block; padding: 12px 28px; border-radius: 50px;
+  font-size: 0.88rem; font-weight: 500; text-decoration: none;
+  transition: all 0.25s; cursor: pointer; border: none; font-family: 'Inter', sans-serif;
+  background: rgba(255,255,255,0.08); color: var(--text);
+  border: 1px solid var(--card-border); backdrop-filter: blur(10px);
+}
+.btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+/* SECTION TYPOGRAPHY */
+.section-label {
+  font-size: 0.73rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 14px;
+}
+.section-title {
+  font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700;
+  letter-spacing: -0.02em; margin-bottom: 28px; line-height: 1.2;
+}
+.section-body {
+  font-size: 1rem; color: var(--muted); line-height: 1.75;
+  max-width: 660px; margin-bottom: 44px;
+}
+
+/* CARDS (glass) */
+.glass-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 16px; padding: 24px 22px; backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+.glass-card:hover {
+  background: rgba(255,255,255,0.09); transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* GRIDS */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; }
+
+/* CARD TITLES */
+.card-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; }
+.card-desc  { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+/* STEPS (vertical timeline) */
+.steps { display: flex; flex-direction: column; max-width: 580px; margin-bottom: 48px; }
+.step { display: flex; gap: 20px; padding-bottom: 32px; }
+.step:last-child { padding-bottom: 0; }
+.step-left { display: flex; flex-direction: column; align-items: center; }
+.step-dot {
+  width:34px; height:34px; border-radius:50%; flex-shrink:0;
+  background: rgba(255,255,255,0.06); border: 1px solid var(--card-border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem; font-weight:700; color:var(--muted);
+}
+.step-line { width:1px; flex:1; background:var(--card-border); margin-top:6px; }
+.step:last-child .step-line { display:none; }
+.step-content { padding-top:5px; }
+.step-title { font-weight:600; font-size:0.9rem; margin-bottom:4px; }
+.step-desc { font-size:0.82rem; color:var(--muted); line-height:1.55; }
+
+/* EDUCATION LIST */
+.edu-list { display:flex; flex-direction:column; max-width:680px; }
+.edu-item { display:flex; gap:24px; padding-bottom:40px; }
+.edu-item:last-child { padding-bottom:0; }
+.edu-left { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+.edu-num {
+  width:40px; height:40px; border-radius:50%;
+  background:rgba(255,255,255,0.06); border:1px solid var(--card-border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.8rem; font-weight:700; color:var(--muted);
+}
+.edu-line { width:1px; flex:1; background:var(--card-border); margin-top:8px; }
+.edu-item:last-child .edu-line { display:none; }
+.edu-body { padding-top:6px; }
+.edu-degree { font-size:1.05rem; font-weight:600; margin-bottom:5px; line-height:1.3; }
+.edu-school { font-size:0.85rem; color:var(--accent1); margin-bottom:4px; }
+.edu-year   { font-size:0.8rem; color:var(--muted); }
+
+/* PROJECTS */
+.project-card {
+  background:var(--card-bg); border:1px solid var(--card-border);
+  border-radius:18px; overflow:hidden; backdrop-filter:blur(12px);
+  transition:all 0.3s ease;
+}
+.project-card:hover { transform:translateY(-5px); border-color:rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); }
+.project-tag-row { padding:20px 22px 0; }
+.project-tag {
+  display:inline-block; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+  padding:4px 12px; border-radius:50px; background:var(--pill-bg);
+  border:1px solid var(--card-border); color:var(--muted);
+}
+.project-body { padding:14px 22px 24px; }
+.project-title { font-size:1.05rem; font-weight:600; margin-bottom:6px; line-height:1.3; }
+.project-subtitle { font-size:0.8rem; color:var(--accent1); margin-bottom:10px; font-weight:500; }
+.project-desc { font-size:0.83rem; color:var(--muted); line-height:1.65; }
+
+/* CONTACT */
+.contact-card {
+  background:var(--card-bg); border:1px solid var(--card-border);
+  border-radius:16px; padding:22px; backdrop-filter:blur(12px);
+  text-decoration:none; color:var(--text); transition:all 0.3s; display:block;
+}
+.contact-card:hover { background:rgba(255,255,255,0.1); transform:translateY(-4px); border-color:rgba(255,255,255,0.2); }
+.contact-icon { font-size:1.4rem; margin-bottom:10px; }
+.contact-label { font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+.contact-value { font-size:0.88rem; font-weight:500; word-break:break-all; }
+.location-note { font-size:0.82rem; color:var(--muted); font-style:italic; margin-top:28px; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:18px clamp(24px, 6vw, 80px);
+  display:flex; align-items:center; justify-content:space-between;
+  transition:all 0.4s;
+}
+nav.scrolled {
+  background:rgba(15,15,19,0.8); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--card-border);
+}
+.nav-name { font-weight:600; font-size:0.95rem; }
+.nav-links { display:flex; gap:26px; list-style:none; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:0.84rem; font-weight:500; transition:color 0.2s; }
+.nav-links a:hover { color:var(--text); }
+
+/* DIVIDER */
+.divider { border:none; border-top:1px solid var(--card-border); margin:0 clamp(24px, 8vw, 120px); }
+
+/* SUB-HEADING */
+.sub-heading { font-size:1.2rem; font-weight:600; margin-bottom:18px; margin-top: 8px; }
+
+@media (max-width:640px) {
+  nav { padding:14px 20px; }
+  .nav-links { gap:14px; }
+  .nav-links a { font-size:0.78rem; }
+  section { padding:80px 20px 60px; }
+  .divider { margin:0 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+
+<nav id="nav">
+  <div class="nav-name">Shravani Achari</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section id="hero">
+  <div class="hero-container">
+
+    <!-- LEFT CONTENT -->
+    <div class="hero-content">
+      <div class="hero-eyebrow">UI/UX Designer</div>
+      <h1 class="hero-name">Shravani Achari</h1>
+      <p class="hero-tagline">
+        Building intuitive experiences through creativity and problem-solving
+      </p>
+
+      <div class="hero-btns">
+        <a href="mailto:shravaniachari13@gmail.com" class="btn">Say Hello</a>
+        <a href="https://www.linkedin.com/in/shravani-achari" target="_blank" class="btn">View Profile</a>
+      </div>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="hero-image">
+      <img src="Shravani-img.jpeg" alt="Shravani Achari"/>
+    </div>
+  </div>
+</section>
+
+  <hr class="divider"/>
+
+  <!-- WHAT YOU'RE ABOUT TO EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label reveal">Portfolio</div>
+    <h2 class="section-title reveal">What You're About to Experience</h2>
+    <p class="section-body reveal">This isn't a traditional portfolio — it's a living, breathing world where every interaction tells a story. Inspired by cozy gaming experiences, this environment responds to your touch, revealing my work through playful exploration rather than static pages.</p>
+    <p class="section-body reveal" style="margin-top:-24px;">Drag my character around, discover hidden objects, and unlock content through natural interaction. The island evolves as you explore, creating a memorable journey through my design process and projects.</p>
+
+    <div class="sub-heading reveal">Character Interaction System</div>
+    <div class="grid-3" style="margin-bottom:48px;">
+      <div class="glass-card reveal">
+        <div class="card-title">Fully Draggable</div>
+        <div class="card-desc">Click, tap, or drag the character using smooth physics-based movement with realistic bounce and inertia</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Proximity Detection</div>
+        <div class="card-desc">Objects glow and respond when your character enters their interaction zone, creating intuitive discovery</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Text Responses</div>
+        <div class="card-desc">Get friendly feedback through animated text bubbles that appear on tap or interaction</div>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal">Progressive World Building</div>
+    <p class="section-body reveal" style="margin-bottom:28px;">The island starts minimal and transforms as you explore. Each interaction reveals new elements—trees appear, objects unlock, and the world grows richer with every discovery.</p>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">First Interaction</div><div class="step-desc">A tree gently grows into view with soft fade animation</div></div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">Second Interaction</div><div class="step-desc">A laptop floats in, revealing project showcase</div></div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-dot">3</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">Third Interaction</div><div class="step-desc">Sketchbook appears, displaying skills and capabilities</div></div>
+      </div>
+    </div>
+
+    <div class="sub-heading reveal">Navigation Through Objects</div>
+    <div class="grid-4">
+      <div class="glass-card reveal">
+        <div style="font-size:1.5rem;margin-bottom:10px;">💻</div>
+        <div class="card-title">Laptop</div>
+        <div class="card-desc">Explore UI/UX projects through interactive case study cards with smooth transitions and hover effects</div>
+      </div>
+      <div class="glass-card reveal">
+        <div style="font-size:1.5rem;margin-bottom:10px;">📒</div>
+        <div class="card-title">Sketchbook</div>
+        <div class="card-desc">Discover skills through animated icons showing design tools, methodologies, and creative capabilities</div>
+      </div>
+      <div class="glass-card reveal">
+        <div style="font-size:1.5rem;margin-bottom:10px;">🏡</div>
+        <div class="card-title">Personal Space</div>
+        <div class="card-desc">Learn about me through storytelling visuals, education journey, and career path in conversational format</div>
+      </div>
+      <div class="glass-card reveal">
+        <div style="font-size:1.5rem;margin-bottom:10px;">🌌</div>
+        <div class="card-title">Creative Experiments</div>
+        <div class="card-desc">Browse innovative design explorations and passion projects that showcase creative thinking</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label reveal">Background</div>
+    <h2 class="section-title reveal">Education &amp; Foundation</h2>
+    <div class="edu-list">
+      <div class="edu-item reveal">
+        <div class="edu-left"><div class="edu-num">1</div><div class="edu-line"></div></div>
+        <div class="edu-body">
+          <div class="edu-degree">Master of Computer Applications (MCA)</div>
+          <div class="edu-school">Deogiri College, Chhatrapati Sambhajinagar</div>
+          <div class="edu-year">Pursuing | 2025 – 2026</div>
+        </div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-left"><div class="edu-num">2</div><div class="edu-line"></div></div>
+        <div class="edu-body">
+          <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-school">SBES Arts and Commerce College</div>
+          <div class="edu-year">Graduated 2024 | CGPA: 7.09</div>
+        </div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="edu-left"><div class="edu-num">3</div><div class="edu-line"></div></div>
+        <div class="edu-body">
+          <div class="edu-degree">Secondary Education</div>
+          <div class="edu-school">Shivchhatrapati College, Aurangabad</div>
+          <div class="edu-year">Class 12 | 2021 | 88.67%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label reveal">Capabilities</div>
+    <h2 class="section-title reveal">Design Skills &amp; Tools</h2>
+    <div class="grid-3">
+      <div class="glass-card reveal">
+        <div class="card-title">Design Tools</div>
+        <div class="card-desc">Figma for professional UI/UX design, prototyping, and collaborative workflows</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">UI/UX Design</div>
+        <div class="card-desc">Wireframing, high-fidelity interfaces, interactive prototyping, and user-centered design principles</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Visual Design</div>
+        <div class="card-desc">Color theory, typography, visual hierarchy, and brand identity creation</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Data Visualization</div>
+        <div class="card-desc">Power BI for creating meaningful insights through visual storytelling</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Brand Identity</div>
+        <div class="card-desc">Logo design, scalable graphics, and cross-platform brand systems</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Communication</div>
+        <div class="card-desc">Effective collaboration, problem-solving, and translating complex ideas into simple visuals</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label reveal">Work</div>
+    <h2 class="section-title reveal">Projects &amp; Work</h2>
+    <div class="grid-2">
+      <div class="project-card reveal">
+        <div class="project-tag-row"><span class="project-tag">UI/UX Design Prototype</span></div>
+        <div class="project-body">
+          <div class="project-title">Email Verifier Web App</div>
+          <div class="project-subtitle">UI/UX Design Prototype</div>
+          <div class="project-desc">Created comprehensive wireframes and high-fidelity UI screens for user and administrator interfaces. Developed interactive prototypes simulating real-world navigation flow with Figma.</div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-tag-row"><span class="project-tag">Brand Identity Concept</span></div>
+        <div class="project-body">
+          <div class="project-title">Logo Design – Brand Identity</div>
+          <div class="project-subtitle">Brand Identity Concept</div>
+          <div class="project-desc">Designed modern, minimal brand identity focusing on visual hierarchy and scalability. Created vector assets suitable for diverse digital and print environments using Figma.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- THE MAGIC -->
+  <section id="magic">
+    <div class="section-label reveal">Design Details</div>
+    <h2 class="section-title reveal">The Magic Behind the Experience</h2>
+    <div class="grid-4">
+      <div class="glass-card reveal">
+        <div class="card-title">Soft Pastel Palette</div>
+        <div class="card-desc">Glassmorphism, rounded components, and clean typography create a cozy, inviting atmosphere</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Easing &amp; Spring</div>
+        <div class="card-desc">Every animation uses spring physics and ease-in-out transitions for a natural, responsive feel</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">Parallax Depth</div>
+        <div class="card-desc">Subtle background movement creates an immersive, layered environment that responds to interaction</div>
+      </div>
+      <div class="glass-card reveal">
+        <div class="card-title">🐱 Cat Companion</div>
+        <div class="card-desc">Independent follower with random idle behavior and tap reactions adds personality</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Let's Connect</h2>
+    <p class="section-body reveal">This interactive portfolio represents my approach to design—creating experiences that feel alive, intuitive, and memorable. I'm always excited to collaborate on projects that solve real problems through thoughtful, user-centered design.</p>
+    <div class="grid-4" style="margin-bottom:0;">
+      <a class="contact-card reveal" href="mailto:shravaniachari13@gmail.com">
+        <div class="contact-icon">📧</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">shravaniachari13@gmail.com</div>
+      </a>
+      <a class="contact-card reveal" href="tel:9403567660">
+        <div class="contact-icon">📱</div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">9403567660</div>
+      </a>
+      <a class="contact-card reveal" href="https://www.linkedin.com/in/shravani-achari" target="_blank">
+        <div class="contact-icon">💼</div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">linkedin.com/in/shravani-achari</div>
+      </a>
+      <a class="contact-card reveal" href="https://cdn.gamma.app/v70pc72umjehcyj/4410e805b8464940b60efcffa0814f65/file/SHRAVANI-DNYANESHWAR-ACHARI-resume.pdf" target="_blank">
+        <div class="contact-icon">📄</div>
+        <div class="contact-label">Download CV</div>
+        <div class="contact-value">Resume PDF</div>
+      </a>
+    </div>
+    <p class="location-note reveal">Based in Chhatrapati Sambhajinagar | Available for UI/UX design opportunities</p>
+  </section>
+
+</div>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Scroll reveal with staggered delay per sibling
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const siblings = Array.from(entry.target.parentElement.children);
+      const idx = siblings.indexOf(entry.target);
+      entry.target.style.transitionDelay = (idx * 0.07) + 's';
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
